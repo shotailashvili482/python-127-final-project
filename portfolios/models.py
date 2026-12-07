@@ -1,3 +1,46 @@
+from django.conf import settings
 from django.db import models
 
-# Create your models here.
+
+class Category(models.Model):
+    name = models.CharField(max_length = 100, unique = True)
+
+    def __str__(self):
+        return self.name
+
+
+class Portfolio(models.Model):
+    title = models.CharField(max_length = 200)
+    description = models.TextField()
+    category = models.ForeignKey(Category, on_delete = models.PROTECT)  # so that if there's existing portfolio inside category, it cannot be deleted
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete = models.CASCADE) # if Author gets deleted so should his portfolios too
+    start_date = models.DateField()
+    target_date = models.DateField()
+    invested_capital = models.DecimalField(max_digits = 9, decimal_places = 2)
+    monthly_contribution = models.DecimalField(max_digits = 6, decimal_places = 2)
+    risk_tolerance = models.PositiveSmallIntegerField(
+        choices = [
+            (1, '1 - Very low'),
+            (2, '2 - Low'),
+            (3, '3 - Moderate'),
+            (4, '4 - High'),
+            (5, '5 - Very high'),
+        ]
+    )
+    creation_at =  models.DateTimeField(auto_now_add = True)
+
+    def __str__(self):
+        return self.title
+
+
+class Holding(models.Model):
+    portfolio = models.ForeignKey(
+        Portfolio,
+        on_delete = models.CASCADE,
+        related_name = 'holdings',
+    )
+    ticker = models.CharField(max_length = 15)
+    weight = models.DecimalField(max_digits = 5, decimal_places = 2)
+
+    def __str__(self):
+        return self.ticker

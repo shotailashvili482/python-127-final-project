@@ -16,7 +16,36 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from portfolios.views import (
+    portfolio_details_view,
+    post_portfolio_view,
+    edit_portfolio_view,
+)
+from users.views import (
+    register_view,
+    login_view,
+    profile_view,
+
+)
+from pages.views import (
+    home_view,
+    about_view,
+    news_view,
+)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', home_view, name = 'home'),
+    path('about/', about_view, name = 'about'),
+    path('news/', news_view, name =  'news'),
+
+    path('register/', register_view, name = 'register'),
+    path('login/', login_view, name = 'login'),
+    path('profile/', profile_view, name =  'profile'),
+
+    path('portfolio_details/', portfolio_details_view, name = 'portfolio_details'),
+    path('post_portfolio/', post_portfolio_view, name = 'post_portfolio'),
+    path('edit_portfolio/', edit_portfolio_view, name =  'edit_portfolio'),
+
+
 ]
