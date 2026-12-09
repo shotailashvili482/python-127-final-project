@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h1>{{ portfolio.title }}</h1>
+
+    <p>{{ portfolio.description }}</p>
+
+    <h2>Holdings</h2>
+
+    <ul>
+        
+        {% for holding in portfolio.holdings.all %}
+
+            <li>{{ holding.ticker }} — {{ holding.weight }}%</li>
+
+        {% empty %}
+
+            <li>No holdings have been added yet.</li>
+
+        {% endfor %}
+
+    </ul>
+
+{% endblock %}

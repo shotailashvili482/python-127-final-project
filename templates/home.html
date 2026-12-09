@@ -1,5 +1,21 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <h1 id="explore">Explore portfolios</h1>
+
+    <h1 id="explore">What's new?</h1>
+
+    {% for portfolio in portfolios %}
+
+        <h2><a href="{% url 'portfolio_details' portfolio.id %}">{{ portfolio.title }}</a></h2>
+
+        <p>
+            {{ portfolio.description }}
+        </p>
+
+    {% empty %}
+
+        <p>No portfolios have been posted yet.</p>
+
+    {% endfor %}
+
 {% endblock %}

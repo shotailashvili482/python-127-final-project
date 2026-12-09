@@ -34,6 +34,7 @@ from pages.views import (
 )
 
 urlpatterns = [
+
     path('admin/', admin.site.urls),
     path('', home_view, name = 'home'),
     path('about/', about_view, name = 'about'),
@@ -43,9 +44,8 @@ urlpatterns = [
     path('login/', login_view, name = 'login'),
     path('profile/', profile_view, name =  'profile'),
 
-    path('portfolio_details/', portfolio_details_view, name = 'portfolio_details'),
+    path('portfolios/<int:portfolio_id>/', portfolio_details_view, name ='portfolio_details'),
     path('post_portfolio/', post_portfolio_view, name = 'post_portfolio'),
     path('edit_portfolio/', edit_portfolio_view, name =  'edit_portfolio'),
-
 
 ]
