@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %} News {% endblock %}
+
+{% block content %}
+
+    <h1>Finance News</h1>
+
+    <article>
+        
+        <h2>Nvidia's quarterly revenue more than doubles</h2>
+        <p>November 17, 2026</p>
+
+        <figure>
+            <img src="{% static 'nvidia-sign.jpg' %}" alt="Nvidia sign outside its Santa Clara offices" width="330" height="269">
+            <figcaption>
+                Photo by <a href="https://commons.wikimedia.org/wiki/File:Nvidia_sign.jpg">Will Buckner</a>,
+                <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+            </figcaption>
+        </figure>
+
+        <p>
+            Nvidia reported $115.8 billion in quarterly revenue, up 103% from the same quarter a year earlier.
+            Its data center business accounted for most of those sales.
+        </p>
+
+        <p>
+            <a href="https://finance.yahoo.com/markets/stocks/articles/nvidia-announces-financial-results-third-212000678.html">Read Nvidia's earnings report on Yahoo Finance</a>
+        </p>
+
+    </article>
+
+    <article>
+
+        <h2>The Federal Reserve raises its benchmark rate</h2>
+        <p>September 16, 2026</p>
+
+        <figure>
+            <img src="{% static 'federal-reserve.jpg' %}" alt="Front entrance of the Federal Reserve's Eccles Building" width="330" height="225">
+            <figcaption>
+                Photo by <a href="https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg">Britt Leckman, Federal Reserve</a>
+            </figcaption>
+        </figure>
+
+        <p>
+            The U.S. central bank raised its benchmark interest rate by a quarter of a percentage point,
+            to a range of 3.75% to 4%. It was the Fed's first rate increase since July 2023.
+        </p>
+        <p>
+            <a href="https://finance.yahoo.com/economy/policy/article/fed-raises-interest-rates-by-a-quarter-point-in-unanimous-decision-marking-first-hike-in-3-years-171212149.html">Read about the Fed's decision on Yahoo Finance</a>
+        </p>
+
+    </article>
+
+{% endblock %}
