@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h1>{{ user.username }}</h1>
+
+    <form method ="post" action ="{% url 'logout' %}">
+
+        {% csrf_token %}
+
+        <button type ="submit">Log out</button>
+
+    </form>
+
+    <h2>My portfolios</h2>
+
+    <ul>
+
+        {% for portfolio in portfolios %}
+
+            <li>
+                <a href="{% url 'portfolio_details' portfolio.id %}">{{ portfolio.title }}</a>
+            </li>
+
+        {% empty %}
+
+            <li>No porfolios yet.</li>
+
+        {% endfor %}
+
+    </ul>
+
+{% endblock %}

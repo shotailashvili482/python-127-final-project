@@ -32,6 +32,7 @@ from pages.views import (
     about_view,
     news_view,
 )
+from django.contrib.auth.views import LogoutView
 
 urlpatterns = [
 
@@ -43,6 +44,7 @@ urlpatterns = [
     path('register/', register_view, name = 'register'),
     path('login/', login_view, name = 'login'),
     path('profile/', profile_view, name =  'profile'),
+    path( 'logout/', LogoutView.as_view(next_page =  'home'), name = 'logout'), # to be sent to home page after loging out
 
     path('portfolios/<int:portfolio_id>/', portfolio_details_view, name ='portfolio_details'),
     path('post_portfolio/', post_portfolio_view, name = 'post_portfolio'),

@@ -14,11 +14,11 @@ def home_view(request):
         }
     )
 
-
+#final version
 def about_view(request):
     return render(request, 'about.html')
 
-
+#final version
 def news_view(request):
     return render(request, 'news.html')
 
