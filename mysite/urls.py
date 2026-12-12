@@ -20,6 +20,7 @@ from portfolios.views import (
     portfolio_details_view,
     post_portfolio_view,
     edit_portfolio_view,
+    delete_portfolio_view,
 )
 from users.views import (
     register_view,
@@ -46,8 +47,9 @@ urlpatterns = [
     path('profile/', profile_view, name =  'profile'),
     path( 'logout/', LogoutView.as_view(next_page =  'home'), name = 'logout'), # to be sent to home page after loging out
 
-    path('portfolios/<int:portfolio_id>/', portfolio_details_view, name ='portfolio_details'),
+    path('portfolios/<int:portfolio_id>/', portfolio_details_view, name = 'portfolio_details'),
     path('post_portfolio/', post_portfolio_view, name = 'post_portfolio'),
-    path('edit_portfolio/', edit_portfolio_view, name =  'edit_portfolio'),
+    path("portfolios/<int:portfolio_id>/edit/", edit_portfolio_view, name = "edit_portfolio"),
+    path("portfolios/<int:portfolio_id>/delete/", delete_portfolio_view, name = "delete_portfolio"),
 
 ]

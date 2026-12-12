@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title|default:"Post Portfolio" }} | Trapezitai{% endblock %}
+
+{% block page_styles %}
+    <link rel="stylesheet" href="{% static 'css/portfolio.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h1>{{ page_title|default:"Post Portfolio" }}</h1>
+
+    <form method="post" class="portfolio-form">
+        {% csrf_token %}
+
+        <section class="portfolio-panel">
+            <h2>Portfolio details</h2>
+            {{ form.non_field_errors }}
+            <div class="portfolio-fields">
+                {% for field in form %}
+                    <div{% if field.name == 'title' or field.name == 'description' %} class="full-width"{% endif %}>
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        {% if holding_formset %}
+            <section class="portfolio-panel">
+                <h2>Holdings</h2>
+                <p>Choose an existing ticker or type a new one, then enter its weight as a percentage.</p>
+                <datalist id="holding-tickers">
+                    {% for ticker in tickers %}
+                        <option value="{{ ticker }}"></option>
+                    {% endfor %}
+                </datalist>
+                {{ holding_formset.management_form }}
+                {{ holding_formset.non_form_errors }}
+
+                <div id="holding-rows">
+                    {% for holding_form in holding_formset %}
+                        <div class="holding-row">{{ holding_form.as_p }}</div>
+                    {% endfor %}
+                </div>
+
+                <template id="empty-holding-row">
+                    <div class="holding-row">{{ holding_formset.empty_form.as_p }}</div>
+                </template>
+                <button type="button" id="add-holding" class="secondary-button" hidden>Add holding</button>
+            </section>
+            <script src="{% static 'js/holding-form.js' %}" defer></script>
+        {% endif %}
+
+        <button type="submit" class="portfolio-button">{{ button_text|default:"Post Portfolio" }}</button>
+    </form>
+{% endblock %}

@@ -3,7 +3,6 @@ from portfolios.models import Portfolio
 
 
 
-
 def home_view(request):
     portfolios = Portfolio.objects.order_by('-created_at')
     return render (

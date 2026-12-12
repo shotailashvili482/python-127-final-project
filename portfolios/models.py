@@ -51,13 +51,13 @@ class Comment(models.Model):
     text = models.TextField()
     created_at = models.DateTimeField(auto_now_add = True)
 
-    def __Str__(self):
+    def __str__(self):
         return self.text
 
 class Like(models.Model):
     portfolio = models.ForeignKey(Portfolio, on_delete = models.CASCADE)
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete = models.CASCADE)
 
-    def __Str__(self):
-        return f'{self.user} liked {self.portfolio}'
+    def __str__(self):
+        return f'{self.author} liked {self.portfolio}'
     
