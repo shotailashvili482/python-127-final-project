@@ -26,12 +26,7 @@
         {% if holding_formset %}
             <section class="portfolio-panel">
                 <h2>Holdings</h2>
-                <p>Choose an existing ticker or type a new one, then enter its weight as a percentage.</p>
-                <datalist id="holding-tickers">
-                    {% for ticker in tickers %}
-                        <option value="{{ ticker }}"></option>
-                    {% endfor %}
-                </datalist>
+                <p>Enter a ticker and its weight as a percentage.</p>
                 {{ holding_formset.management_form }}
                 {{ holding_formset.non_form_errors }}
 

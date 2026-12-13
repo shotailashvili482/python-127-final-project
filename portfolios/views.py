@@ -11,7 +11,7 @@ from .forms import (
     PortfolioDeleteForm,
     CommentForm,
 )
-from .models import Holding, Like, Portfolio, get_liked_portfolio_ids
+from .models import Like, Portfolio, get_liked_portfolio_ids
 from django.views.decorators.http import require_POST
 
 
@@ -95,7 +95,6 @@ def portfolio_form_view(request, portfolio_id=None):
         {
             'form': form,
             'holding_formset': holding_formset,
-            'tickers': Holding.objects.order_by('ticker').values_list('ticker', flat = True).distinct(),
             'page_title': page_title,
             'button_text': button_text,
         }

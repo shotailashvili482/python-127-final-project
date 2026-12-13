@@ -31,7 +31,7 @@ HoldingFormSet = inlineformset_factory(
     fields=["ticker", "weight"],
     labels={"weight": "Weight (%)"},
     widgets={
-        "ticker": forms.TextInput(attrs = {"list": "holding-tickers", "placeholder": "e.g. VOO"}),
+        "ticker": forms.TextInput(attrs = {"placeholder": "e.g. VOO"}),
         "weight": forms.NumberInput(attrs = {"placeholder": "e.g. 60.00"}),
     },
     extra = 1,

@@ -2,7 +2,7 @@ from django.shortcuts import render
 from portfolios.models import Portfolio, Category, get_liked_portfolio_ids
 from django.db.models import Q
 
-
+#Final version so far
 def home_view(request):
     portfolios = Portfolio.objects.order_by('-created_at')
     categories = Category.objects.all()
