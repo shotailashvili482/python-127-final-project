@@ -1,21 +1,81 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block filters %}
+    <div class='filter-bar'>
+        <strong>Filter by</strong>
+
+        <details name='filters'>
+            <summary>Risk tolerance{% if selected_risks %} ({{ selected_risks|length }}){% endif %}</summary>
+            <div class='filter-options'>
+                <label>
+                    <input form='portfolio-search' type='checkbox' name='risk' value='1'
+                           {% if '1' in selected_risks %}checked{% endif %}>
+                    Very low
+                </label>
+                <label>
+                    <input form='portfolio-search' type='checkbox' name='risk' value='2'
+                           {% if '2' in selected_risks %}checked{% endif %}>
+                    Low
+                </label>
+                <label>
+                    <input form='portfolio-search' type='checkbox' name='risk' value='3'
+                           {% if '3' in selected_risks %}checked{% endif %}>
+                    Moderate
+                </label>
+                <label>
+                    <input form='portfolio-search' type='checkbox' name='risk' value='4'
+                           {% if '4' in selected_risks %}checked{% endif %}>
+                    High
+                </label>
+                <label>
+                    <input form='portfolio-search' type='checkbox' name='risk' value='5'
+                           {% if '5' in selected_risks %}checked{% endif %}>
+                    Very high
+                </label>
+                <button form='portfolio-search' type='submit'>Apply filters</button>
+            </div>
+        </details>
+
+        <details name='filters'>
+            <summary>Category{% if selected_categories %} ({{ selected_categories|length }}){% endif %}</summary>
+            <div class='filter-options'>
+                {% for category in categories %}
+                    <label>
+                        <input form='portfolio-search' type='checkbox' name='category' value='{{ category.name }}'
+                               {% if category.name in selected_categories %}checked{% endif %}>
+                        {{ category.name }}
+                    </label>
+                {% empty %}
+                    <p>No categories yet.</p>
+                {% endfor %}
+                <button form='portfolio-search' type='submit'>Apply filters</button>
+            </div>
+        </details>
+
+    </div>
+{% endblock %}
 
 {% block content %}
-
-    <h1 id="explore">What's new?</h1>
-
-    {% for portfolio in portfolios %}
-
-        <h2><a href="{% url 'portfolio_details' portfolio.id %}">{{ portfolio.title }}</a></h2>
-
-        <p>
-            {{ portfolio.description }}
-        </p>
-
-    {% empty %}
-
-        <p>No portfolios have been posted yet.</p>
-
-    {% endfor %}
-
+    <div class='feed-heading'>
+        {% if q or selected_categories or selected_risks %}
+            <h1 id='explore'>Search results</h1>
+            <a href='{% url "home" %}'>Clear all</a>
+        {% else %}
+            <h1 id='explore'>Portfolio feed</h1>
+            <span>Newest first</span>
+        {% endif %}
+    </div>
+    <div class='portfolio-grid'>
+        {% for portfolio in portfolios %}
+            {% include 'portfolio_card.html' with show_counts=True %}
+        {% empty %}
+            {% if q or selected_categories or selected_risks %}
+                <p>No portfolios match your search and filters.</p>
+            {% else %}
+                <p>No portfolios have been posted yet.</p>
+            {% endif %}
+        {% endfor %}
+    </div>
+    <script src="{% static 'js/allocation-chart.js' %}?v=3" defer></script>
 {% endblock %}

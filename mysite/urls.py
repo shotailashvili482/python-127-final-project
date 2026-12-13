@@ -18,8 +18,8 @@ from django.contrib import admin
 from django.urls import path
 from portfolios.views import (
     portfolio_details_view,
-    post_portfolio_view,
-    edit_portfolio_view,
+    like_portfolio_view,
+    portfolio_form_view,
     delete_portfolio_view,
 )
 from users.views import (
@@ -48,8 +48,9 @@ urlpatterns = [
     path( 'logout/', LogoutView.as_view(next_page =  'home'), name = 'logout'), # to be sent to home page after loging out
 
     path('portfolios/<int:portfolio_id>/', portfolio_details_view, name = 'portfolio_details'),
-    path('post_portfolio/', post_portfolio_view, name = 'post_portfolio'),
-    path("portfolios/<int:portfolio_id>/edit/", edit_portfolio_view, name = "edit_portfolio"),
+    path('portfolios/<int:portfolio_id>/like/', like_portfolio_view, name='like_portfolio'),
+    path('post_portfolio/', portfolio_form_view, name = 'post_portfolio'),
+    path('portfolios/<int:portfolio_id>/edit/', portfolio_form_view, name = 'edit_portfolio'),
     path("portfolios/<int:portfolio_id>/delete/", delete_portfolio_view, name = "delete_portfolio"),
 
 ]

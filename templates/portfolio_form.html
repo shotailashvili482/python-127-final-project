@@ -1,14 +1,10 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ page_title|default:"Post Portfolio" }} | Trapezitai{% endblock %}
-
-{% block page_styles %}
-    <link rel="stylesheet" href="{% static 'css/portfolio.css' %}">
-{% endblock %}
+{% block title %}{{ page_title }} | Trapezitai{% endblock %}
 
 {% block content %}
-    <h1>{{ page_title|default:"Post Portfolio" }}</h1>
+    <h1>{{ page_title }}</h1>
 
     <form method="post" class="portfolio-form">
         {% csrf_token %}
@@ -53,6 +49,6 @@
             <script src="{% static 'js/holding-form.js' %}" defer></script>
         {% endif %}
 
-        <button type="submit" class="portfolio-button">{{ button_text|default:"Post Portfolio" }}</button>
+        <button type="submit" class="portfolio-button">{{ button_text }}</button>
     </form>
 {% endblock %}

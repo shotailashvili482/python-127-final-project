@@ -1,0 +1,24 @@
+{% with likes=portfolio.like_count %}
+    {% if user.is_authenticated %}
+        <form method="post" class="like-form" action="{% url 'like_portfolio' portfolio.id %}">
+            {% csrf_token %}
+            {% if from_feed %}
+                <input type="hidden" name="from_feed" value="1">
+            {% endif %}
+            {% if portfolio.id in liked_ids %}
+                <button type="submit" name="action" value="unlike" aria-label="Unlike {{ portfolio.title }}">
+                    <span aria-hidden="true">♥</span> Unlike
+                </button>
+            {% else %}
+                <button type="submit" name="action" value="like" aria-label="Like {{ portfolio.title }}">
+                    <span aria-hidden="true">♡</span> Like
+                </button>
+            {% endif %}
+            <span>{{ likes }} like{{ likes|pluralize }}</span>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}" aria-label="Log in to like {{ portfolio.title }}, {{ likes }} like{{ likes|pluralize }}">
+            <span aria-hidden="true">♡</span> {{ likes }} like{{ likes|pluralize }}
+        </a>
+    {% endif %}
+{% endwith %}

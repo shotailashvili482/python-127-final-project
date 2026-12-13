@@ -32,6 +32,18 @@ class Portfolio(models.Model):
     def __str__(self):
         return self.title
 
+    def like_count(self):
+        total = 0
+        for like in self.like_set.all():
+            total += 1
+        return total
+
+    def comment_count(self):
+        total = 0
+        for comment in self.comment_set.all():
+            total += 1
+        return total
+
 
 class Holding(models.Model):
     portfolio = models.ForeignKey(
@@ -41,6 +53,9 @@ class Holding(models.Model):
     )
     ticker = models.CharField(max_length = 15)
     weight = models.DecimalField(max_digits = 5, decimal_places = 2)
+
+    def clean(self):
+        self.ticker = self.ticker.strip().upper()
 
     def __str__(self):
         return self.ticker
@@ -60,4 +75,11 @@ class Like(models.Model):
 
     def __str__(self):
         return f'{self.author} liked {self.portfolio}'
-    
+
+
+def get_liked_portfolio_ids(user):
+    liked_ids = []
+    if user.is_authenticated:
+        for like in Like.objects.filter(author=user):
+            liked_ids.append(like.portfolio_id)
+    return liked_ids

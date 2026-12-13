@@ -11,7 +11,7 @@ from .forms import (
     PortfolioDeleteForm,
     CommentForm,
 )
-from .models import Holding, Portfolio
+from .models import Holding, Like, Portfolio, get_liked_portfolio_ids
 from django.views.decorators.http import require_POST
 
 
@@ -39,53 +39,39 @@ def portfolio_details_view(request, portfolio_id):
         'portfolio_details.html',
         {
             'portfolio': portfolio,
+            'liked_ids': get_liked_portfolio_ids(request.user),
             'comments': portfolio.comment_set.order_by('-created_at'),
             'comment_form': form,
         }
     )
 
 
+@login_required(login_url='login')
+@require_POST
+def like_portfolio_view(request, portfolio_id):
+    portfolio = get_object_or_404(Portfolio, id=portfolio_id)
+    action = request.POST.get('action')
 
+    if action == 'like':
+        Like.objects.get_or_create(author=request.user, portfolio=portfolio)
+    elif action == 'unlike':
+        Like.objects.filter(author=request.user, portfolio=portfolio).delete()
 
+    if request.POST.get('from_feed'):
+        return redirect('home')
+    return redirect('portfolio_details', portfolio_id=portfolio.id)
 
 
 @login_required(login_url = 'login')
-def post_portfolio_view(request):
-    if request.method == 'POST':
-        form = PortfolioForm(request.POST)
-        holding_formset = HoldingFormSet(request.POST)
-        portfolio_is_valid = form.is_valid()
-        holdings_are_valid = holding_formset.is_valid()
-        if portfolio_is_valid and holdings_are_valid:
-            # Save the portfolio and its holdings together.
-            with transaction.atomic():
-                portfolio = form.save(commit=False)
-                portfolio.author = request.user
-                portfolio.save()
-                holding_formset.instance = portfolio
-                holding_formset.save()
-
-            return redirect('portfolio_details', portfolio_id = portfolio.id)
+def portfolio_form_view(request, portfolio_id=None):
+    if portfolio_id is None:
+        portfolio = Portfolio(author=request.user)
+        page_title = 'Post Portfolio'
+        button_text = 'Post Portfolio'
     else:
-        form = PortfolioForm()
-        holding_formset = HoldingFormSet()
-
-    return render (
-        request,
-        'portfolio_form.html',
-        {
-            'form': form,
-            'holding_formset': holding_formset,
-            'tickers': Holding.objects.order_by('ticker').values_list('ticker', flat = True).distinct(),
-        }
-    )
-
-
-
-
-@login_required(login_url = 'login')
-def edit_portfolio_view(request, portfolio_id):
-    portfolio = get_object_or_404(Portfolio, id = portfolio_id, author = request.user)
+        portfolio = get_object_or_404(Portfolio, id=portfolio_id, author=request.user)
+        page_title = 'Edit Portfolio'
+        button_text = 'Save Changes'
 
     if request.method == 'POST':
         form = PortfolioForm(request.POST, instance = portfolio)
@@ -110,13 +96,10 @@ def edit_portfolio_view(request, portfolio_id):
             'form': form,
             'holding_formset': holding_formset,
             'tickers': Holding.objects.order_by('ticker').values_list('ticker', flat = True).distinct(),
-            'page_title': 'Edit Portfolio',
-            'button_text': 'Save Changes',
+            'page_title': page_title,
+            'button_text': button_text,
         }
     )
-
-
-
 
 
 @login_required(login_url = 'login')

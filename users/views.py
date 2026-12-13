@@ -1,4 +1,3 @@
-from django.shortcuts import render
 from django.contrib.auth import login
 from django.contrib.auth.forms import (
     UserCreationForm,
@@ -52,7 +51,7 @@ def login_view(request):
 
 @login_required(login_url = 'login')
 def profile_view(request):
-    portfolios = Portfolio.objects.filter( author = request.user).order_by( 'created_at')
+    portfolios = Portfolio.objects.filter(author=request.user).order_by('created_at')
     return render (
         request,
         'profile.html',

@@ -1,0 +1,40 @@
+{% load l10n %}
+<article class='portfolio-card' id='portfolio-{{ portfolio.id }}'>
+    <div class='card-byline'>
+        <span class='avatar' aria-hidden='true'>{{ portfolio.author.username|first|upper }}</span>
+        <strong>{{ portfolio.author.username }}</strong>
+        <time datetime='{{ portfolio.created_at|date:"c" }}'>{{ portfolio.created_at|date:"M j, Y" }}</time>
+        <span class='category'>{{ portfolio.category }}</span>
+    </div>
+    <div class='card-body allocation-layout'>
+        <div>
+            <h2><a href="{% url 'portfolio_details' portfolio.id %}">{{ portfolio.title }}</a></h2>
+            <p>{{ portfolio.description|truncatechars:140 }}</p>
+            <ul class='card-legend'>
+                {% for holding in portfolio.holdings.all %}
+                    <li data-weight='{{ holding.weight|unlocalize }}'>
+                        {{ holding.ticker }} <span>{{ holding.weight|floatformat:"-2" }}%</span>
+                    </li>
+                {% empty %}
+                    <li>No holdings yet</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class='allocation-pie' hidden aria-hidden='true'></div>
+    </div>
+    <dl class='card-stats'>
+        <div><dt>Invested capital</dt><dd>{{ portfolio.invested_capital|floatformat:"-2g" }}</dd></div>
+        <div><dt>Monthly</dt><dd>{{ portfolio.monthly_contribution|floatformat:"-2g" }}</dd></div>
+        <div><dt>Risk tolerance</dt><dd>{{ portfolio.get_risk_tolerance_display }}</dd></div>
+    </dl>
+    {% if show_counts %}
+        {% with comments=portfolio.comment_count %}
+            <footer class='card-counts'>
+                {% include 'like_button.html' with from_feed=True %}
+                <a href="{% url 'portfolio_details' portfolio.id %}#comments">
+                    {{ comments }} comment{{ comments|pluralize }}
+                </a>
+            </footer>
+        {% endwith %}
+    {% endif %}
+</article>

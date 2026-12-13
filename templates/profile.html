@@ -1,33 +1,25 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block content %}
 
-    <h1>{{ user.username }}</h1>
-
-    <form method ="post" action ="{% url 'logout' %}">
-
-        {% csrf_token %}
-
-        <button type ="submit">Log out</button>
-
-    </form>
+    <div class='feed-heading'>
+        <h1>{{ user.username }}</h1>
+        <form method='post' action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type='submit' class='secondary-button'>Log out</button>
+        </form>
+    </div>
 
     <h2>My portfolios</h2>
 
-    <ul>
-
+    <div class='portfolio-grid'>
         {% for portfolio in portfolios %}
-
-            <li>
-                <a href="{% url 'portfolio_details' portfolio.id %}">{{ portfolio.title }}</a>
-            </li>
-
+            {% include 'portfolio_card.html' %}
         {% empty %}
-
-            <li>No porfolios yet.</li>
-
+            <p>No portfolios yet.</p>
         {% endfor %}
-
-    </ul>
+    </div>
+    <script src="{% static 'js/allocation-chart.js' %}?v=3" defer></script>
 
 {% endblock %}

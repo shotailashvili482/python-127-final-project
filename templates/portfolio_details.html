@@ -3,10 +3,6 @@
 
 {% block title %}{{ portfolio.title }} | Trapezitai{% endblock %}
 
-{% block page_styles %}
-    <link rel="stylesheet" href="{% static 'css/portfolio.css' %}">
-{% endblock %}
-
 {% block content %}
     <a class="back-link" href="{% url 'home' %}">Back to portfolios</a>
     <section class="portfolio-panel">
@@ -38,6 +34,7 @@
         
         <p>By {{ portfolio.author.get_username }}</p>
         <p>{{ portfolio.description }}</p>
+        {% include 'like_button.html' %}
 
         <dl class="portfolio-stats">
             <div><dt>Invested capital</dt><dd>{{ portfolio.invested_capital }}</dd></div>
@@ -51,10 +48,7 @@
     <section class="portfolio-panel">
         <h2>Holdings and allocation</h2>
         <div class="allocation-layout">
-            <figure id="allocation-chart" hidden>
-                <div class="allocation-pie" aria-hidden="true"></div>
-                <figcaption>Share of total positive weights</figcaption>
-            </figure>
+            <div class="allocation-pie" hidden aria-hidden="true"></div>
             <ul class="holding-list">
                 {% for holding in portfolio.holdings.all %}
                     <li data-weight="{{ holding.weight|unlocalize }}">
@@ -70,7 +64,7 @@
     </section>
 
     <section class = "portfolio-panel">
-        <h2>Comments</h2>
+        <h2 id='comments'>Comments</h2>
 
         {% for comment in comments %}
             <p><strong>{{ comment.author.username }}</strong> — {{ comment.text }}</p>
@@ -89,5 +83,5 @@
         {% endif %}
     </section>
 
-    <script src="{% static 'js/allocation-chart.js' %}" defer></script>
+    <script src="{% static 'js/allocation-chart.js' %}?v=3" defer></script>
 {% endblock %}
