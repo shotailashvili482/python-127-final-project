@@ -11,25 +11,8 @@
         <h1>{{ portfolio.title }}</h1>
 
         {% if user == portfolio.author %}
-
             <a href="{% url 'edit_portfolio' portfolio.id %}">Edit Portfolio</a>
-
-            <details>
-
-                <summary>Delete Portfolio</summary>
-
-                <form method="post" action="{% url 'delete_portfolio' portfolio.id %}">
-
-                     {% csrf_token %}
-
-                    <p>Delete this portfolio and its holdings and comments?</p>
-                    
-                    <button type="submit" name="confirm" value="true">Confirm deletion</button>
-
-                </form>
-
-            </details>
-
+            <a class="delete-link" href="{% url 'delete_portfolio' portfolio.id %}">Delete Portfolio</a>
         {% endif %}
         
         <p>By {{ portfolio.author.get_username }}</p>

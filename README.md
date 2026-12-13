@@ -52,24 +52,33 @@ uv sync
 4. Apply migrations
 
 ```bash
-uv run manage.py migrate
+uv run python manage.py migrate
 ```
 
 5. Start the development server
 
 ```bash
-uv run manage.py runserver
+uv run python manage.py runserver
 ```
 
 6. Open http://127.0.0.1:8000/ in your browser.
 
-## Demo Account
+## Demo Accounts
 
-You can use the following account to test the website.
+Use these public accounts only on a local classroom copy of the project.
+
+### [Regular user](http://127.0.0.1:8000/login/)
 
 - Username: Vazha_fshavela
 - Password: aluda*123
 
+admin
+- Username: shotailashvili
+- Password: lekvi*123
+
 ## Screenshot
 
 ![Trapezitai Homepage](screenshots/home.png)
+
+
+

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Portfolio | Trapezitai{% endblock %}
+
+{% block content %}
+    <section class="portfolio-panel">
+        <h1>Delete “{{ portfolio.title }}”?</h1>
+        <p>This will permanently delete the portfolio, its holdings, comments and likes.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.errors }}
+            <button class="delete-button" type="submit" name="confirm" value="true">Confirm deletion</button>
+            <a href="{% url 'portfolio_details' portfolio.id %}">Cancel</a>
+        </form>
+    </section>
+{% endblock %}

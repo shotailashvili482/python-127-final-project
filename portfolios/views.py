@@ -102,16 +102,18 @@ def portfolio_form_view(request, portfolio_id=None):
 
 
 @login_required(login_url = 'login')
-@require_POST
 def delete_portfolio_view(request, portfolio_id):
     portfolio = get_object_or_404(Portfolio, id = portfolio_id, author = request.user)
-    form = PortfolioDeleteForm(request.POST, instance = portfolio)
 
-    if form.is_valid():
-        portfolio.delete()
-        return redirect('home')
+    if request.method == 'POST':
+        form = PortfolioDeleteForm(request.POST, instance = portfolio)
+        if form.is_valid():
+            portfolio.delete()
+            return redirect('home')
+    else:
+        form = PortfolioDeleteForm(instance = portfolio)
 
-    return redirect('portfolio_details', portfolio_id = portfolio.id)
+    return render(request, 'portfolio_delete.html', {'portfolio': portfolio, 'form': form})
 
 
 

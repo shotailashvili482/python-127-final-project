@@ -88,7 +88,8 @@ nav a {
     transform: skew(-10deg);
 }
 
-.profile-link { gap: 0.45rem; }
+.profile-link { gap: 0.45rem; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+nav button { white-space: nowrap; }
 
 .avatar, .profile-link span {
     display: grid;
